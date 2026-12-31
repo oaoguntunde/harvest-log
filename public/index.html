@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harvest Log</title>
+</head>
+<body>
+  <h1>Harvest Log</h1>
+  <p>Practice project. The data is made up.</p>
+  <table border="1" cellpadding="8">
+    <thead><tr><th>Residue</th><th>Batches</th><th>Moisture (%)</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <script>
+    fetch("summary.json")
+      .then(response => response.json())
+      .then(data => {
+        for (const item of data) {
+          const row = document.getElementById("rows").insertRow();
+          row.insertCell().textContent = item.residue;
+          row.insertCell().textContent = item.batches;
+          row.insertCell().textContent = Number(item.moisture_pct).toFixed(1);
+        }
+      });
+  </script>
+</body>
+</html>
