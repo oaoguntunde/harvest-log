@@ -26,7 +26,7 @@ Moisture (%) = 100 × (1 − total dry weight ÷ total wet weight)
 
 ## Status
 
-In progress.
+Complete. Live page: https://harvest-log.tobioguntunde.workers.dev
 
 ## Credits
 
